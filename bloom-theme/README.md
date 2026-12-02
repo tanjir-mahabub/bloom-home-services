@@ -16,8 +16,6 @@ A lightweight classic WordPress theme for the fictional Bloom assessment. PHP 8.
 
 Paste the following into the page Code editor (replace existing content, not append). Switch back to the Visual editor and save the page.
 
-`setup/get-started-content.html`.
-
 ```html
 <!-- wp:heading -->
 <h2 class="wp-block-heading">How do I get started with Bloom?</h2>
