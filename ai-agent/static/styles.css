@@ -1,0 +1,105 @@
+/* Refined desktop layout */
+
+.assistant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.phone-link {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.messages {
+  height: clamp(280px, 42vh, 440px);
+}
+
+.message {
+  max-width: 85%;
+}
+
+.message p {
+  margin: 0;
+  white-space: normal;
+  line-height: 1.65;
+}
+
+.message p + p {
+  margin-top: 12px;
+}
+
+.message.user p {
+  white-space: pre-wrap;
+}
+
+.sender {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.chat-form {
+  align-items: flex-end;
+  padding: 16px 20px;
+}
+
+.chat-form textarea {
+  min-height: 56px;
+}
+
+.chat-form .primary-button {
+  min-height: 56px;
+}
+
+.assistant-footer {
+  font-size: 14px;
+}
+
+/* Refined mobile layout */
+
+@media (max-width: 600px) {
+  .assistant-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .messages {
+    height: clamp(260px, 40dvh, 400px);
+    padding: 16px 14px;
+  }
+
+  .message {
+    max-width: 94%;
+  }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .quick-actions button {
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .chat-form {
+    padding: 14px;
+  }
+
+  .assistant-footer {
+    padding: 0 14px 16px;
+  }
+}

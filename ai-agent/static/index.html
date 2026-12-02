@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask Bloom Home Services about home care services
+        or request a callback from a Care Adviser.">
+    <title>Bloom Home Services | Virtual Care Assistant</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+    <main class="page">
+        <section class="assistant" aria-labelledby="page-title">
+
+            <header class="assistant-header">
+                <div class="brand">
+                    <span class="brand-icon" aria-hidden="true">
+                        B
+                    </span>
+
+                    <div>
+                        <h1 id="page-title">Bloom Home Services</h1>
+                        <p>Virtual Care Assistant</p>
+                    </div>
+                </div>
+
+                <a class="phone-link" href="tel:1800160401">
+                    Call us: 1800 160 401
+                </a>
+            </header>
+
+            <aside class="emergency-notice">
+                For emergencies, call
+                <a href="tel:000">000</a>.
+                Bloom is not an emergency service.
+            </aside>
+
+            <section id="messages" class="messages" role="log" aria-label="Chat conversation" aria-live="polite"
+                aria-relevant="additions" tabindex="0">
+                <div class="message bot">
+                    <span class="sender">Bloom Assistant</span>
+
+                    <p>
+                        Hello! I'm Bloom's virtual assistant.
+                        I can answer questions about our home care
+                        services or help you request a callback
+                        from a Care Adviser.
+                        How can I help you today?
+                    </p>
+                </div>
+            </section>
+
+            <div id="loading" class="loading" role="status" hidden>
+                Bloom is preparing a response...
+            </div>
+
+            <div class="quick-actions" aria-label="Suggested questions">
+                <button type="button" data-message="What services do you offer?">
+                    Our services
+                </button>
+
+                <button type="button" data-message="What areas do you cover?">
+                    Service areas
+                </button>
+
+                <button type="button" data-message="What are your opening hours?">
+                    Opening hours
+                </button>
+
+                <button type="button" id="request-callback">
+                    Request a callback
+                </button>
+            </div>
+
+            <section id="callback-section" class="callback-section" aria-labelledby="callback-title" hidden>
+                <div class="callback-header">
+                    <h2 id="callback-title">
+                        Request a callback
+                    </h2>
+
+                    <button type="button" id="close-callback" class="secondary-button">
+                        Cancel
+                    </button>
+                </div>
+
+                <p>
+                    Leave your details and a Care Adviser
+                    can contact you.
+                </p>
+
+                <form id="callback-form">
+                    <label for="full-name">Full name</label>
+
+                    <input id="full-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100"
+                        required>
+
+                    <label for="phone">Phone number</label>
+
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0491 570 156"
+                        maxlength="32" required>
+
+                    <label for="best-time">
+                        Best time to call
+                    </label>
+
+                    <input id="best-time" name="best_time" type="text" placeholder="e.g. Weekday mornings" minlength="2"
+                        maxlength="100" required>
+
+                    <p class="privacy-note">
+                        By submitting this form, you are requesting
+                        that Bloom contact you using these details.
+                    </p>
+
+                    <button id="callback-submit" class="primary-button" type="submit">
+                        Submit callback request
+                    </button>
+                </form>
+            </section>
+
+            <form id="chat-form" class="chat-form">
+                <label for="message-input" class="sr-only">
+                    Your question
+                </label>
+
+                <textarea id="message-input" name="message" rows="2" maxlength="2000"
+                    placeholder="Type your question..." required></textarea>
+
+                <button id="send-button" class="primary-button" type="submit">
+                    Send
+                </button>
+            </form>
+
+            <footer class="assistant-footer">
+                <p>
+                    Please do not share Medicare, bank
+                    or credit card details in chat.
+                </p>
+
+                <p>
+                    This is an AI assistant for general service
+                    information, not medical advice.
+                </p>
+            </footer>
+
+        </section>
+    </main>
+</body>
+
+</html>
