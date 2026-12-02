@@ -4,37 +4,38 @@
 
 ### Critical
 
-- Fixed SQL injection in public form submissions by replacing interpolated SQL with `$wpdb->insert()` and validated field values.
-- Fixed SQL injection in admin search by using parameterized queries and escaping LIKE wildcards.
-- Removed unauthenticated CSV exports that exposed personal enquiry information; restricted exports to authorized administrators.
-- Fixed stored and reflected XSS in admin and public form output using context-aware escaping and predefined feedback messages.
+- Public form SQL injection exposed the database to untrusted input; replaced interpolated INSERT queries with validated data and `$wpdb->insert()`.
+- Admin search SQL injection allowed user-controlled values in SQL queries; introduced parameterized queries and LIKE wildcard escaping.
+- Unauthenticated CSV exports exposed personal enquiry information; replaced the public endpoint with an administrator-only WordPress action.
 
 ### High
 
-- Restricted enquiry administration to users with `manage_options` to prevent unauthorized access to personal information.
-- Added nonce verification to form submissions and CSV exports to mitigate cross-site request forgery.
-- Removed the hardcoded HubSpot credential and introduced external configuration to avoid exposing secrets in source code.
-- Replaced integer phone storage with `VARCHAR(32)` to preserve leading zeros and international phone formats.
-- Validated required fields, consent and permitted option values on the server to prevent invalid enquiry records.
-- Replaced untrusted referrer redirects with validated WordPress redirects and removed personal information from query strings.
-- Persisted enquiries locally before calling HubSpot and handled CRM failures without interrupting successful submissions.
-- Mitigated CSV formula injection by escaping formula-like values before serialization.
+- Stored and reflected XSS allowed untrusted HTML in admin and public output; applied context-aware escaping and predefined feedback messages.
+- The enquiry administration page allowed ordinary subscribers to access sensitive records; restricted access to users with `manage_options`.
+- Missing nonce verification exposed form submissions and CSV exports to forged requests; added WordPress nonce generation and verification.
+- A hardcoded HubSpot credential risked secret exposure; moved credentials to external configuration.
+- Integer phone storage lost leading zeros and could reject international numbers; introduced a version-controlled migration to `VARCHAR(32)`.
+- Missing server-side validation allowed invalid enquiries and submissions without consent; enforced required fields, input formats, lengths and permitted option values.
+- Untrusted redirects exposed personal information in URLs and could redirect visitors unexpectedly; introduced validated WordPress redirects with predefined status parameters.
+- HubSpot failures interrupted successful local submissions and exposed internal errors; preserved locally saved enquiries and handled CRM failures without interrupting submission success.
+- CSV formula injection could cause spreadsheet applications to interpret enquiry values as formulas; added formula-like cell encoding.
 
 ### Medium
 
-- Replaced per-request database schema operations with activation and version-controlled upgrades to reduce unnecessary database work.
-- Corrected shortcode rendering by returning buffered HTML instead of echoing it directly.
-- Removed outdated external jQuery and loaded form assets only when required to reduce unnecessary page requests.
-- Implemented conditional funding type visibility and validation, clearing funding type whenever funding status is not Approved.
-- Replaced native `mail()` with `wp_mail()` to support WordPress SMTP integrations.
-- Added database failure checks and controlled feedback to prevent unsuccessful submissions from appearing successful.
-- Bounded HubSpot request duration and removed raw CRM error responses to improve reliability and prevent internal error disclosure.
-- Added explicit CSV columns, headers and cache-control headers to improve export consistency and protect sensitive data.
+- Running `dbDelta()` on every request caused unnecessary database work; introduced activation-based installation and version-controlled schema upgrades.
+- Shortcode markup appeared outside its intended content position because it was echoed directly; changed the shortcode to return buffered HTML.
+- Global asset loading, outdated external jQuery and a missing JavaScript file caused unnecessary requests; removed the dependency and implemented conditional asset loading.
+- Funding type was always visible and could be saved for non-approved applicants; implemented conditional visibility, selection clearing and server-side enforcement.
+- Native `mail()` bypassed WordPress SMTP integrations; replaced it with `wp_mail()` and configurable notification settings.
+- Database insertion failures could expose internal errors or produce misleading feedback; suppressed direct insertion error output and added controlled failure responses.
+- Unbounded integration delays and raw CRM error responses reduced reliability; introduced a five-second HTTP timeout, disabled redirects and added non-sensitive failure logging.
+- CSV exports lacked descriptive headers and cache controls; introduced explicit column mapping, column headings and no-cache responses.
 
 ### Low
 
-- Added an ABSPATH guard to prevent direct execution outside WordPress.
-- Prefixed database and submission functions to reduce plugin naming collisions.
-- Applied WordPress database charset and collation settings for consistent character encoding.
-- Improved form labels, input types, required fields and feedback accessibility without redesigning the form.
-- Declared PHP 8.1 as the minimum supported PHP version.
+- Missing direct-access protection allowed standalone PHP execution; added an `ABSPATH` guard.
+- Generic function names risked collisions with other plugins; introduced Bloom-prefixed functions and removed obsolete schema code.
+- Missing database charset and collation settings risked inconsistent text encoding; applied the WordPress database configuration.
+- Repeated form element identifiers could cause invalid markup when multiple forms appeared on a page; introduced unique field identifiers and removed duplicate nonce element IDs.
+- Form controls lacked consistent labels and accessible styling; added associated labels, appropriate input types, visible keyboard focus and consistent control sizing.
+- The plugin did not declare its minimum PHP version; added the PHP 8.1 compatibility declaration.
