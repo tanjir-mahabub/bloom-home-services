@@ -1,3 +1,39 @@
-.bloom-form label { display:block; margin-top:12px; font-weight:600; }
-.bloom-form input[type=text], .bloom-form select { width:100%; padding:8px; }
-.bloom-success { background:#e6f4ea; padding:12px; margin-bottom:16px; }
+.bloom-form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.bloom-form input[type='text'],
+.bloom-form select {
+  width: 100%;
+  padding: 8px;
+}
+.bloom-success {
+  background: #e6f4ea;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+/* Conditional funding field */
+.bloom-form [hidden] {
+  display: none !important;
+}
+
+/* Submission feedback */
+.bloom-error {
+  padding: 12px;
+  margin-bottom: 16px;
+  color: #842029;
+  background: #f8d7da;
+}
+
+/* Keep consent checkbox aligned with its label */
+.bloom-form .bloom-consent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bloom-form .bloom-consent input {
+  width: auto;
+  margin: 0;
+}
