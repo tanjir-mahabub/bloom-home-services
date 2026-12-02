@@ -3,8 +3,47 @@
 
 import logging
 
-from assistant import chat
+from pydantic import ValidationError
+
+from assistant import chat, submit_callback, safety_topic
+from callback import CallbackRequest
 from providers import configured_providers, ProviderUnavailable
+
+
+def collect_callback() -> None:
+    """Collect callback details locally without using an AI provider."""
+
+    print("\nPlease provide your callback details.")
+    print("Do not provide Medicare, bank or card numbers.")
+
+    try:
+        name = input("Full name: ").strip()
+        phone = input("Phone: ").strip()
+        best_time = input("Best time to call: ").strip()
+
+        details = f"{name} {phone} {best_time}"
+
+        if safety_topic(details):
+            print(f"\nBloom: {chat(details).reply}\n")
+            return
+
+        request = CallbackRequest(
+            name=name,
+            phone=phone,
+            best_time=best_time,
+        )
+
+    except ValidationError:
+        print("\nBloom: Please enter valid callback details.\n")
+        return
+
+    except (EOFError, KeyboardInterrupt):
+        print("\nCallback cancelled.")
+        return
+
+    response = submit_callback(request)
+
+    print(f"\nBloom: {response.reply}\n")
 
 
 def main() -> None:
@@ -13,7 +52,6 @@ def main() -> None:
         format="%(levelname)s: %(message)s",
     )
 
-    # Avoid verbose third-party HTTP and SDK logging.
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("google_genai").setLevel(logging.WARNING)
     logging.getLogger("openai").setLevel(logging.WARNING)
@@ -51,6 +89,19 @@ def main() -> None:
         response = chat(message)
 
         print(f"\nBloom: {response.reply}\n")
+
+        if response.callback:
+            try:
+                choice = input(
+                    "Request a callback now? (y/n): "
+                ).strip().lower()
+
+            except (EOFError, KeyboardInterrupt):
+                print("\nGoodbye.")
+                break
+
+            if choice in {"y", "yes"}:
+                collect_callback()
 
 
 if __name__ == "__main__":

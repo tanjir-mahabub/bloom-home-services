@@ -11,6 +11,8 @@ from pydantic import BaseModel
 
 from providers import ProviderUnavailable, generate_structured
 
+from callback import CallbackRequest, extract_callback
+from hubspot import CRMError, save_callback
 
 logger = logging.getLogger(__name__)
 
@@ -299,6 +301,43 @@ def safety_topic(message: str) -> Topic | None:
 
     return None
 
+# ---------------------------------------------------------------------------
+# Submission of validated callback requests
+# ---------------------------------------------------------------------------
+def submit_callback(
+    request: CallbackRequest,
+) -> ChatResponse:
+    """Save validated callback details and confirm the outcome."""
+
+    try:
+        result = save_callback(request)
+
+    except CRMError:
+        logger.warning("Callback submission unsuccessful.")
+
+        return ChatResponse(
+            reply=(
+                "I could not save your callback request. "
+                "Please try again or call Bloom on "
+                "1800 160 401."
+            ),
+            callback=True,
+        )
+
+    if result.mocked:
+        return ChatResponse(
+            reply=(
+                "Your callback request was accepted in test mode. "
+                "No live callback has been booked."
+            ),
+        )
+
+    return ChatResponse(
+        reply=(
+            "Thank you. Your callback request has been saved. "
+            "A Bloom Care Adviser will be in touch."
+        ),
+    )
 
 # ---------------------------------------------------------------------------
 # Main assistant workflow
@@ -341,6 +380,11 @@ def chat(
     )
 
     if callback_requested:
+        request = extract_callback(message)
+
+        if request is not None:
+            return submit_callback(request)
+
         return ChatResponse(
             reply=CALLBACK,
             callback=True,
