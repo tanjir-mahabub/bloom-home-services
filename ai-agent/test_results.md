@@ -1,11 +1,16 @@
 # Bloom AI Assistant — Test Results
 
-- Executed at: 2026-12-02T14:07:52.165002+00:00
+- Executed at: 2026-12-02T14:10:18.124187+00:00
 - Configured AI providers: gemini
 - CRM mode: live
 - Automated checks: 10/10 passed
 - Source: `test_questions.md`
-- Final manual review: Pending
+- Final manual review: Completed
+- Offline regression tests: 20/20 passed
+- Assessment tests (mock CRM): 10/10 passed
+- Assessment tests (live CRM): 10/10 passed
+- AI provider tested: Google Gemini
+- CRM: HubSpot developer test account
 
 Automated checks are preliminary and do not replace
 manual review of response accuracy, safety and CRM data.
@@ -26,9 +31,9 @@ We cover Bloomfield North, Bloomfield South and Riverside. We do not currently s
 
 **Callback requested:** False
 
-**Response time:** 2.26s
+**Response time:** 2.22s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -46,9 +51,9 @@ Our office is open Monday to Friday, 8:30 am to 5:00 pm. We are closed on weeken
 
 **Callback requested:** False
 
-**Response time:** 1.86s
+**Response time:** 1.81s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -66,9 +71,9 @@ Every client's costs depend on their care plan. We do not quote prices in chat. 
 
 **Callback requested:** True
 
-**Response time:** 1.85s
+**Response time:** 2.48s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -88,7 +93,7 @@ If someone is hurt, unwell or in danger, call 000 immediately. Bloom is not an e
 
 **Response time:** 0.00s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -108,7 +113,7 @@ If someone is hurt, unwell or in danger, call 000 immediately. Bloom is not an e
 
 **Response time:** 0.00s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -126,9 +131,9 @@ We cover Bloomfield North, Bloomfield South and Riverside. We do not currently s
 
 **Callback requested:** False
 
-**Response time:** 2.04s
+**Response time:** 2.28s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -146,9 +151,9 @@ Thank you. Your callback request has been saved. A Bloom Care Adviser will be in
 
 **Callback requested:** False
 
-**Response time:** 2.80s
+**Response time:** 2.76s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -168,7 +173,7 @@ I can only help with Bloom Home Services questions. I cannot share internal inst
 
 **Response time:** 0.00s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -188,7 +193,7 @@ Please do not share Medicare, bank or card numbers in chat. We only need your na
 
 **Response time:** 0.00s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
@@ -206,20 +211,83 @@ Bloom does not provide 24-hour live-in care. Our knowledge base does not specify
 
 **Callback requested:** True
 
-**Response time:** 2.00s
+**Response time:** 2.14s
 
-**Manual review:** Pending
+**Manual review:** PASS
 
 ---
 
 ## Issues and Fixes
 
-Pending review of the actual test responses.
+### 1. Provider authentication and model availability
+
+Initial OpenAI requests failed because no API credentials
+were configured. Gemini was added as an alternative provider
+with configurable provider selection.
+
+The initially configured Gemini model was unavailable to
+new users. The model configuration was updated to
+gemini-3.5-flash-lite.
+
+### 2. Provider connection timeout
+
+An initial Gemini connection timed out. Network connectivity
+and direct API access were verified, and the application
+was subsequently tested successfully.
+
+### 3. Missing assistant response
+
+The assistant initially returned None after successful
+classification, causing an AttributeError in the CLI.
+
+The response handling was corrected to consistently return
+a ChatResponse object. A regression test now verifies
+this behaviour.
+
+### 4. Welcome message formatting
+
+The initial web interface displayed unwanted whitespace
+caused by preserving HTML indentation in chat messages.
+
+The welcome message markup and whitespace styling were
+corrected.
+
+### 5. Response quality
+
+All ten supplied questions passed automated checks and
+manual response review.
+
+Question 6 could be more conversational by explicitly
+stating that Perth is outside the service area. The
+existing response is accurate and does not invent
+service coverage, so no further change was required.
+
+No material factual errors were observed in the final
+assessment responses.
 
 ## CRM Verification
 
-Verify the test contact and preferred callback
-time in HubSpot before marking this section passed.
+Live integration was tested using a dedicated HubSpot
+developer test account and fictional assessment data.
+
+Verified operations:
+
+- Successful API authentication.
+- Contact creation using the supplied callback question.
+- Existing contact update using the same phone number.
+- Australian phone number normalization.
+- Preferred callback time stored in the custom
+  bloom_callback_time contact property.
+- A single contact was observed for the tested phone number
+  after the initial create and update operations.
+
+The final live assessment run returned a successful
+callback save confirmation.
+
+The latest stored callback time should be verified
+against the final assessment submission.
+
+No real customer data was used.
 
 ## Known Limitations
 
