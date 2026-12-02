@@ -1,0 +1,485 @@
+/*
+Theme Name: Bloom Home Services
+Description: Lightweight and accessible home care website theme.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.1
+Text Domain: bloom-theme
+License: GNU General Public License v2 or later
+*/
+
+/* ========================================
+   Design tokens
+======================================== */
+
+:root {
+  --primary: #205548;
+  --primary-dark: #163f35;
+  --ink: #20332a;
+  --muted: #4b6054;
+  --surface: #ffffff;
+  --background: #f5f7f3;
+  --border: #cbd5ce;
+  --focus: #1665c1;
+  --radius: 16px;
+}
+
+/* ========================================
+   Base styles
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(calc(100% - 32px), 1180px);
+  margin-inline: auto;
+}
+
+/* ========================================
+   Accessibility
+======================================== */
+
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 99999;
+  padding: 12px 18px;
+  background: #ffffff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ========================================
+   Typography
+======================================== */
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--primary-dark);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.8rem);
+  margin: 0.35em 0 0.5em;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 0 0 0.7em;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.section-space {
+  padding-block: clamp(32px, 6vw, 72px);
+}
+
+.page-content {
+  padding-block: 48px;
+}
+
+/* ========================================
+   Site header
+======================================== */
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 14px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.12rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.custom-logo {
+  max-width: 240px;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-header nav a,
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.header-phone {
+  white-space: nowrap;
+}
+
+/* ========================================
+   Hero section
+======================================== */
+
+.hero {
+  background: var(--background);
+  padding-block: clamp(28px, 5vw, 64px);
+}
+
+.hero-inner {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-copy,
+.hero-media {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  max-width: 34ch;
+}
+
+.hero-call {
+  margin: 14px 0 0;
+}
+
+.hero-call a {
+  font-weight: 700;
+}
+
+.hero-media {
+  aspect-ratio: 3 / 2;
+  background: #e3ece5;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========================================
+   Buttons
+======================================== */
+
+.button,
+.get-started-content .bloom-form button[type='submit'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.button:hover,
+.get-started-content .bloom-form button[type='submit']:hover {
+  background: var(--primary-dark);
+}
+
+/* ========================================
+   Native Gutenberg page content
+======================================== */
+
+.get-started-content {
+  max-width: 900px;
+  overflow-wrap: anywhere;
+}
+
+.get-started-content > p {
+  max-width: 76ch;
+}
+
+.get-started-content > :last-child {
+  margin-bottom: 0;
+}
+
+.get-started-content .wp-block-heading {
+  margin-top: 1.5em;
+}
+
+.get-started-content > .wp-block-heading:first-child {
+  margin-top: 0;
+}
+
+.get-started-content .form-card {
+  margin-top: 32px;
+  scroll-margin-top: 24px;
+}
+
+.get-started-content .form-card > .wp-block-heading:first-child {
+  margin-top: 0;
+}
+
+/* ========================================
+   Callback form wrapper
+======================================== */
+
+.form-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(18px, 3vw, 30px);
+  min-width: 0;
+}
+
+/* ========================================
+   Existing Bloom Intake plugin form
+======================================== */
+
+.get-started-content .bloom-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.get-started-content .bloom-form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 700;
+}
+
+.get-started-content .bloom-form label:first-of-type {
+  margin-top: 0;
+}
+
+.get-started-content
+  .bloom-form
+  input:not([type='hidden']):not([type='checkbox']),
+.get-started-content .bloom-form select,
+.get-started-content .bloom-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #82958a;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.get-started-content .bloom-form .bloom-consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 400;
+}
+
+.get-started-content .bloom-form input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+
+.get-started-content .bloom-form button[type='submit'] {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* ========================================
+   Form feedback
+======================================== */
+
+.get-started-content .bloom-success,
+.get-started-content .bloom-error {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.get-started-content .bloom-success {
+  color: #205548;
+  background: #e5efe7;
+}
+
+.get-started-content .bloom-error {
+  color: #8b2020;
+  background: #fff0ed;
+}
+
+/* ========================================
+   Frequently asked questions
+======================================== */
+
+.faq {
+  max-width: 900px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding-block: 22px;
+}
+
+.faq-item p {
+  margin: 0;
+}
+
+/* ========================================
+   Site footer
+======================================== */
+
+.site-footer {
+  background: var(--primary-dark);
+  color: #ffffff;
+  padding-block: 36px 20px;
+}
+
+.site-footer h2 {
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.site-footer a {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.site-footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 24px;
+}
+
+.footer-inner address {
+  font-style: normal;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ffffff45;
+  padding-top: 18px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.footer-bottom p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   Tablet and desktop layout
+======================================== */
+
+@media (min-width: 768px) {
+  .container {
+    width: min(calc(100% - 64px), 1180px);
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

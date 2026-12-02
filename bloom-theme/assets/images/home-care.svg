@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Support at home</title>
+  <desc id="desc">An illustrated older adult seated in a comfortable living room, with a support worker offering a cup of tea.</desc>
+  <rect width="1200" height="800" fill="#e9eee4"/>
+  <path d="M0 630H1200V800H0z" fill="#d6c3a7"/>
+  <path d="M0 628H1200" stroke="#bba789" stroke-width="6"/>
+  <!-- Window and daylight -->
+  <rect x="76" y="72" width="410" height="390" rx="12" fill="#f9f6ee"/>
+  <rect x="96" y="92" width="370" height="350" rx="5" fill="#bdd8cc"/>
+  <circle cx="386" cy="170" r="49" fill="#f8e5ac"/>
+  <path d="M96 363Q165 268 236 353Q322 224 466 349V442H96Z" fill="#8eaa8c"/>
+  <path d="M281 92V442M96 267H466" stroke="#f9f6ee" stroke-width="12"/>
+  <path d="M61 469H501" stroke="#f9f6ee" stroke-width="16" stroke-linecap="round"/>
+  <!-- Framed botanical print -->
+  <rect x="916" y="79" width="178" height="224" rx="8" fill="#b39072"/>
+  <rect x="927" y="90" width="156" height="202" rx="3" fill="#f7f3e9"/>
+  <path d="M1005 257Q1018 193 993 124M1006 221Q1050 213 1054 173M1006 186Q966 171 961 145" fill="none" stroke="#6f9278" stroke-width="5" stroke-linecap="round"/>
+  <path d="M993 153Q967 139 977 113Q1001 121 993 153ZM1016 213Q1043 174 1067 184Q1056 213 1016 213ZM999 180Q962 185 950 157Q976 147 999 180Z" fill="#8aa58c"/>
+  <!-- Rug and plant -->
+  <ellipse cx="632" cy="698" rx="425" ry="62" fill="#ede4d4"/>
+  <path d="M105 554H190L180 646H115Z" fill="#b98261"/>
+  <path d="M148 559V420M149 519Q97 476 85 441M151 501Q204 463 210 428" stroke="#54785f" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M146 490Q94 485 78 438Q127 439 146 490ZM151 479Q161 431 210 413Q209 462 151 479ZM149 464Q120 421 145 386Q178 419 149 464Z" fill="#7e9d79"/>
+  <!-- Armchair -->
+  <rect x="283" y="357" width="325" height="276" rx="60" fill="#87a59a"/>
+  <rect x="303" y="395" width="285" height="216" rx="44" fill="#a5bdb1"/>
+  <rect x="255" y="519" width="64" height="115" rx="24" fill="#76988a"/>
+  <rect x="565" y="519" width="64" height="115" rx="24" fill="#76988a"/>
+  <rect x="285" y="611" width="310" height="32" rx="12" fill="#76988a"/>
+  <path d="M306 638L298 674M575 638L583 674" stroke="#84664f" stroke-width="15" stroke-linecap="round"/>
+  <!-- Older adult -->
+  <path d="M402 296Q373 278 381 245Q389 205 434 207Q478 210 487 256Q489 290 462 309Z" fill="#d4d5cd"/>
+  <ellipse cx="436" cy="267" rx="43" ry="49" fill="#e6b99a"/>
+  <path d="M394 255Q397 209 437 214Q471 215 479 251Q451 243 434 231Q421 251 394 255Z" fill="#e9e7df"/>
+  <path d="M429 285Q439 293 450 284" fill="none" stroke="#9d6554" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="423" cy="264" r="3.4" fill="#4c4945"/><circle cx="450" cy="264" r="3.4" fill="#4c4945"/>
+  <rect x="417" y="304" width="34" height="36" rx="12" fill="#e6b99a"/>
+  <path d="M388 324Q431 310 471 326Q507 347 511 437L521 513H362L370 386Q373 342 388 324Z" fill="#bb796c"/>
+  <path d="M411 329L435 356L459 329" fill="none" stroke="#f1d7c7" stroke-width="7" stroke-linecap="round"/>
+  <path d="M386 404Q369 455 406 476L468 483" stroke="#e6b99a" stroke-width="24" fill="none" stroke-linecap="round"/>
+  <path d="M482 399Q505 442 552 414" stroke="#e6b99a" stroke-width="23" fill="none" stroke-linecap="round"/>
+  <path d="M366 500Q438 481 512 501L551 566L524 631H484L483 566L437 557L421 639H379L379 561Z" fill="#526c68"/>
+  <path d="M379 635L420 635L426 657Q402 666 366 659Z M484 627L524 627L541 649Q525 663 479 655Z" fill="#433f37"/>
+  <!-- Support worker -->
+  <path d="M713 180Q723 128 777 137Q834 146 839 203L821 254L722 248Z" fill="#493e36"/>
+  <ellipse cx="778" cy="209" rx="44" ry="51" fill="#c68f6d"/>
+  <path d="M736 190Q737 142 784 146Q823 150 832 186Q796 181 779 165Q762 190 736 190Z" fill="#493e36"/>
+  <circle cx="764" cy="211" r="3.4" fill="#40352e"/><circle cx="791" cy="211" r="3.4" fill="#40352e"/>
+  <path d="M768 231Q779 239 790 229" stroke="#87533f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <rect x="763" y="249" width="33" height="39" rx="12" fill="#c68f6d"/>
+  <path d="M739 275Q779 263 822 278Q851 290 864 350L858 475H699L701 350Q712 297 739 275Z" fill="#47796c"/>
+  <path d="M755 275L779 306L805 275" stroke="#dce9df" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M716 336Q677 383 628 390L575 399" fill="none" stroke="#c68f6d" stroke-width="24" stroke-linecap="round"/>
+  <path d="M845 341Q873 400 841 454" fill="none" stroke="#c68f6d" stroke-width="24" stroke-linecap="round"/>
+  <path d="M703 469H854L847 644H799L782 530L762 644H713Z" fill="#3c5852"/>
+  <path d="M713 637H762L761 661Q727 672 700 659ZM799 637H847L862 659Q827 671 798 660Z" fill="#3e3a34"/>
+  <!-- Tea cup, table -->
+  <path d="M545 375H589V407Q589 422 567 422Q545 422 545 407Z" fill="#f9f6ef" stroke="#d1bca8" stroke-width="3"/>
+  <path d="M590 383Q613 379 609 397Q606 409 590 407" fill="none" stroke="#f9f6ef" stroke-width="8"/>
+  <path d="M559 360Q550 349 560 338M575 360Q566 349 576 338" stroke="#b2b9a8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="905" y="529" width="190" height="21" rx="10" fill="#997b62"/>
+  <path d="M925 550L916 642M1075 550L1084 642" stroke="#997b62" stroke-width="12" stroke-linecap="round"/>
+  <rect x="965" y="497" width="78" height="28" rx="4" fill="#c28b68"/>
+  <path d="M973 498H1035" stroke="#f3e6d7" stroke-width="4"/>
+</svg>
