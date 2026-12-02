@@ -14,7 +14,9 @@ A lightweight classic WordPress theme for the fictional Bloom assessment. PHP 8.
 
 ## Reproducible page content
 
-Paste the following into the page Code editor (replace existing content, not append). The identical markup is available in `setup/get-started-content.html`.
+Paste the following into the page Code editor (replace existing content, not append). Switch back to the Visual editor and save the page.
+
+`setup/get-started-content.html`.
 
 ```html
 <!-- wp:heading -->
@@ -64,4 +66,6 @@ Representative stock photograph: Jsme MILA, [Caregiver Assisting Elderly Woman i
 - Verify the page in a logged-out browser on desktop and mobile. Confirm one H1, five FAQs, a single intake form, no layout overflow, visible phone link and conditional funding field.
 - Verify the meta description and JSON-LD in rendered page source, and change one FAQ in the dashboard to confirm the visible answer and schema both update. Restore the original grounded answer after the test.
 - Test form submission with fictional details against the Part 1 plugin and confirm its actual result. Use the existing test integration settings, not real customer data.
-- See `evidence/README.md` for measured results and outstanding checks. Save a real mobile screenshot as `evidence/mobile.png`; export Lighthouse reports as JSON.
+- See [verification evidence](evidence/README.md) for measured results, verification details and limitations.
+- View the [mobile page screenshot](evidence/mobile.jpg).
+- Review the [mobile Lighthouse report](evidence/lighthouse-mobile.html) and [desktop Lighthouse report](evidence/lighthouse-desktop.html).
