@@ -1,39 +1,122 @@
+/*
+ * Bloom Intake Form
+ * Lightweight, accessible form styling.
+ */
+
+.bloom-form {
+  --bloom-primary: #245c47;
+  --bloom-primary-hover: #194634;
+  --bloom-border: #87938e;
+  --bloom-text: #25352e;
+
+  width: 100%;
+  max-width: 100%;
+  color: var(--bloom-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.bloom-form,
+.bloom-form * {
+  box-sizing: border-box;
+}
+
+/* Field labels */
 .bloom-form label {
   display: block;
-  margin-top: 12px;
+  margin-top: 16px;
+  margin-bottom: 6px;
   font-weight: 600;
 }
+
+/* Consistent form controls */
 .bloom-form input[type='text'],
+.bloom-form input[type='email'],
+.bloom-form input[type='tel'],
 .bloom-form select {
+  display: block;
   width: 100%;
-  padding: 8px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--bloom-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--bloom-text);
+  font: inherit;
 }
-.bloom-success {
-  background: #e6f4ea;
-  padding: 12px;
-  margin-bottom: 16px;
+
+/* Visible keyboard and input focus */
+.bloom-form input:focus,
+.bloom-form select:focus,
+.bloom-form button:focus-visible {
+  outline: 2px solid var(--bloom-primary);
+  outline-offset: 3px;
 }
+
 /* Conditional funding field */
 .bloom-form [hidden] {
   display: none !important;
 }
 
-/* Submission feedback */
-.bloom-error {
-  padding: 12px;
-  margin-bottom: 16px;
-  color: #842029;
-  background: #f8d7da;
-}
-
-/* Keep consent checkbox aligned with its label */
+/* Consent */
 .bloom-form .bloom-consent {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-weight: 400;
+  cursor: pointer;
 }
 
 .bloom-form .bloom-consent input {
-  width: auto;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   margin: 0;
+  accent-color: var(--bloom-primary);
+}
+
+/* Submit button */
+.bloom-form button[type='submit'] {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: var(--bloom-primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bloom-form button[type='submit']:hover {
+  background-color: var(--bloom-primary-hover);
+}
+
+/* Submission feedback */
+.bloom-success,
+.bloom-error {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bloom-success {
+  border: 1px solid #a3c9b3;
+  background-color: #e6f4ea;
+  color: #185c37;
+}
+
+.bloom-error {
+  border: 1px solid #e2b5b9;
+  background-color: #f8d7da;
+  color: #842029;
 }
