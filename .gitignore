@@ -1,0 +1,43 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+wp-config.php
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Dependencies
+node_modules/
+
+# Editor
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Local WordPress files
+wp-admin/
+wp-includes/
+wp-content/uploads/
+wp-content/cache/
+
+# Databases and backups
+*.sql
+*.sqlite3
