@@ -21,13 +21,13 @@ data and integration with the Bloom Intake plugin.
 
 ## Evidence Files
 
-| File                    | Description                              |
-| ----------------------- | ---------------------------------------- |
-| lighthouse-desktop.html | Detailed desktop Lighthouse audit        |
-| lighthouse-mobile.html  | Detailed mobile Lighthouse audit         |
-| lighthouse-desktop.jpg  | Visual evidence of desktop audit results |
-| lighthouse-mobile.jpg   | Visual evidence of mobile audit results  |
-| mobile.png              | Mobile page screenshot (pending)         |
+| File                    | Description                                         |
+| ----------------------- | --------------------------------------------------- |
+| mobile.jpg              | Full-page mobile screenshot of the Get Started page |
+| lighthouse-desktop.html | Detailed desktop Lighthouse audit                   |
+| lighthouse-mobile.html  | Detailed mobile Lighthouse audit                    |
+| lighthouse-desktop.jpg  | Desktop Lighthouse score screenshot                 |
+| lighthouse-mobile.jpg   | Mobile Lighthouse score screenshot                  |
 
 The HTML reports contain detailed audit results,
 performance metrics and diagnostic information.
