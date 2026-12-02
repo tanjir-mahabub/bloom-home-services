@@ -2,14 +2,10 @@
 
 /**
  * Plugin Name: Bloom Intake Form
- * Description: New client intake form for Bloom Home Services. Saves enquiries and sends them to HubSpot.
+ * Description: Client intake form for Bloom Home Services with local enquiry storage and HubSpot integration.
  * Version: 1.1.0
- * Requires PHP: 8.1+
- * Author: Md. Tanjir Mahabub
- *
- * NOTE FOR CANDIDATES: This plugin was written by a previous developer and is live on the
- * Bloom website. The client says "it mostly works" but they have had complaints.
- * Your job: review it, fix it and improve it. See TASK-BRIEF in the brief document.
+ * Requires PHP: 8.1
+ * Author: Previous Developer, Md. Tanjir Mahabub
  */
 
 defined('ABSPATH') || exit;
@@ -28,37 +24,9 @@ if (!defined('BLOOM_HUBSPOT_TOKEN')) {
 if (!defined('BLOOM_NOTIFY_EMAIL')) {
     define(
         'BLOOM_NOTIFY_EMAIL',
-        get_option('admin_email')
+        'intake@bloomhomeservices.example'
     );
 }
-
-/* -------------------------------------------------------------------------
- * Database table
- * ---------------------------------------------------------------------- */
-
-function create_table()
-{
-	global $wpdb;
-	$table = $wpdb->prefix . 'bloom_enquiries';
-
-	$sql = "CREATE TABLE $table (
-		id mediumint(9) NOT NULL AUTO_INCREMENT,
-		name varchar(100) NOT NULL,
-		email varchar(100) NOT NULL,
-		phone int(11) NOT NULL,
-		postcode varchar(10),
-		funding_status varchar(50),
-		funding_type varchar(50),
-		call_time varchar(50),
-		created_at datetime DEFAULT CURRENT_TIMESTAMP,
-		PRIMARY KEY  (id)
-	);";
-
-	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-	dbDelta($sql);
-}
-
-
 
 /* -------------------------------------------------------------------------
  * Database schema and migrations
@@ -169,13 +137,12 @@ add_action(
 );
 
 
-
 /* -------------------------------------------------------------------------
  * Assets
  * ---------------------------------------------------------------------- */
 
 /**
- * Register form assets without loading them globally.
+ * Register intake assets without loading them globally.
  */
 function bloom_register_assets(): void
 {
@@ -193,30 +160,42 @@ function bloom_register_assets(): void
         BLOOM_INTAKE_VERSION,
         true
     );
-
-    // Load assets early on pages containing the intake shortcode.
-    if (is_singular()) {
-        $post = get_queried_object();
-
-        if (
-            $post instanceof WP_Post &&
-            has_shortcode($post->post_content, 'bloom_intake')
-        ) {
-            bloom_enqueue_assets();
-        }
-    }
 }
 
-add_action('wp_enqueue_scripts', 'bloom_register_assets');
+add_action('init', 'bloom_register_assets');
 
 /**
- * Load assets only when the intake form is needed.
+ * Enqueue assets required by the intake form.
  */
 function bloom_enqueue_assets(): void
 {
     wp_enqueue_style('bloom-intake');
     wp_enqueue_script('bloom-intake');
 }
+
+/**
+ * Load assets early on pages containing the shortcode.
+ */
+function bloom_maybe_enqueue_assets(): void
+{
+    if (!is_singular()) {
+        return;
+    }
+
+    $post = get_queried_object();
+
+    if (
+        $post instanceof WP_Post &&
+        has_shortcode($post->post_content, 'bloom_intake')
+    ) {
+        bloom_enqueue_assets();
+    }
+}
+
+add_action(
+    'wp_enqueue_scripts',
+    'bloom_maybe_enqueue_assets'
+);
 
 
 /* -------------------------------------------------------------------------
@@ -304,10 +283,12 @@ function bloom_form(): string
             value="bloom_submit"
         >
 
-        <?php wp_nonce_field(
-            'bloom_submit_enquiry',
-            'bloom_nonce'
-        ); ?>
+        <input
+            type="hidden"
+            name="bloom_nonce"
+            value="<?php echo esc_attr(wp_create_nonce('bloom_submit_enquiry')); ?>"
+        >
+        <?php wp_referer_field(); ?>
 
         <label for="<?php echo esc_attr($id . 'name'); ?>">
             Full name
@@ -379,7 +360,7 @@ function bloom_form(): string
             <?php endforeach; ?>
         </select>
 
-        <div class="bloom-funding-type">
+        <div class="bloom-funding-type" hidden>
 
             <label for="<?php echo esc_attr($id . 'funding-type'); ?>">
                 Funding type (if approved)
@@ -388,9 +369,9 @@ function bloom_form(): string
             <select
                 id="<?php echo esc_attr($id . 'funding-type'); ?>"
                 name="funding_type"
+                disabled
             >
                 <option value="">Select funding type</option>
-
                 <?php foreach (bloom_funding_types() as $option) : ?>
                     <option value="<?php echo esc_attr($option); ?>">
                         <?php echo esc_html($option); ?>
@@ -399,6 +380,13 @@ function bloom_form(): string
             </select>
 
         </div>
+
+        <noscript>
+            <p class="bloom-error">
+                Please enable JavaScript to select a funding type
+                when your funding status is Approved.
+            </p>
+        </noscript>
 
         <label for="<?php echo esc_attr($id . 'call-time'); ?>">
             Best time to call
@@ -499,8 +487,9 @@ function bloom_sync_hubspot(array $enquiry): bool
     $response = wp_remote_post(
         'https://api.hubapi.com/crm/v3/objects/contacts',
         array(
-            'timeout' => 5,
-            'headers' => array(
+            'timeout'     => 5,
+            'redirection' => 0,
+            'headers'     => array(
                 'Authorization' => 'Bearer ' . BLOOM_HUBSPOT_TOKEN,
                 'Content-Type'  => 'application/json',
             ),
@@ -555,7 +544,7 @@ function bloom_handle_submission(): void
     }
 
     $name = sanitize_text_field(bloom_post_value('name'));
-    $email = sanitize_email(bloom_post_value('email'));
+    $email = bloom_post_value('email');
     $phone = sanitize_text_field(bloom_post_value('phone'));
     $postcode = bloom_post_value('postcode');
     $funding_status = bloom_post_value('funding_status');
@@ -624,11 +613,13 @@ function bloom_handle_submission(): void
     }
 
     // Save locally before calling any external service.
+    $previous_suppression = $wpdb->suppress_errors(true);
     $inserted = $wpdb->insert(
         $table,
         $enquiry,
         array_fill(0, count($enquiry), '%s')
     );
+    $wpdb->suppress_errors($previous_suppression);
 
     if (false === $inserted) {
         bloom_redirect('error');
