@@ -3,8 +3,9 @@
 /**
  * Plugin Name: Bloom Intake Form
  * Description: New client intake form for Bloom Home Services. Saves enquiries and sends them to HubSpot.
- * Version: 1.0.0
- * Author: Previous Developer
+ * Version: 1.1.0
+ * Requires PHP: 8.1+
+ * Author: Md. Tanjir Mahabub
  *
  * NOTE FOR CANDIDATES: This plugin was written by a previous developer and is live on the
  * Bloom website. The client says "it mostly works" but they have had complaints.
@@ -12,6 +13,9 @@
  */
 
 defined('ABSPATH') || exit;
+
+define('BLOOM_INTAKE_VERSION', '1.1.0');
+define('BLOOM_DB_VERSION', '1.1.0');
 
 // HubSpot settings
 $hubspot_token = '';
@@ -43,7 +47,116 @@ function create_table()
 	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 	dbDelta($sql);
 }
-add_action('init', 'create_table');
+
+
+
+/* -------------------------------------------------------------------------
+ * Database schema and migrations
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Create or upgrade the enquiry database table.
+ *
+ * Existing enquiry records are preserved.
+ *
+ * @return bool Whether the expected schema was installed.
+ */
+function bloom_install_schema(): bool
+{
+    global $wpdb;
+
+    $table = $wpdb->prefix . 'bloom_enquiries';
+
+    $charset_collate = $wpdb->get_charset_collate();
+
+    $sql = "CREATE TABLE {$table} (
+        id mediumint(9) NOT NULL AUTO_INCREMENT,
+        name varchar(100) NOT NULL,
+        email varchar(100) NOT NULL,
+        phone varchar(32) NOT NULL,
+        postcode varchar(10),
+        funding_status varchar(50),
+        funding_type varchar(50),
+        call_time varchar(50),
+        created_at datetime DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY  (id)
+    ) {$charset_collate};";
+
+    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+    dbDelta($sql);
+
+    if ($wpdb->last_error) {
+        return false;
+    }
+
+    // Verify that the phone column was migrated successfully.
+    $phone_column = $wpdb->get_row(
+        "SHOW COLUMNS FROM {$table} LIKE 'phone'"
+    );
+
+    if (
+        $wpdb->last_error ||
+        !$phone_column ||
+        'varchar(32)' !== strtolower($phone_column->Type)
+    ) {
+        return false;
+    }
+
+    // Record the version only after successful schema verification.
+    update_option(
+        'bloom_db_version',
+        BLOOM_DB_VERSION
+    );
+
+    return true;
+}
+
+/**
+ * Install the database schema when the plugin is activated.
+ */
+function bloom_activate(): void
+{
+    if (!bloom_install_schema()) {
+        wp_die(
+            'Bloom Intake could not initialize its database.',
+            '',
+            array('response' => 500)
+        );
+    }
+}
+
+register_activation_hook(
+    __FILE__,
+    'bloom_activate'
+);
+
+/**
+ * Upgrade existing installations when the schema version changes.
+ */
+function bloom_maybe_upgrade_schema(): void
+{
+    $installed_version = get_option(
+        'bloom_db_version',
+        '0.0.0'
+    );
+
+    if (
+        version_compare(
+            (string) $installed_version,
+            BLOOM_DB_VERSION,
+            '<'
+        )
+    ) {
+        bloom_install_schema();
+    }
+}
+
+add_action(
+    'init',
+    'bloom_maybe_upgrade_schema',
+    5
+);
 
 
 /* -------------------------------------------------------------------------
