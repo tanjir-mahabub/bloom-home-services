@@ -1,4 +1,403 @@
-/* Refined desktop layout */
+:root {
+  color-scheme: light;
+
+  --primary: #205548;
+  --primary-hover: #163f35;
+  --background: #f3f6f4;
+  --surface: #ffffff;
+  --text: #1d2c25;
+  --muted: #4b5d53;
+  --border: #cbd5ce;
+  --bot-message: #eef3ef;
+  --focus: #1665c1;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.page {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 32px 16px;
+}
+
+.assistant {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(20, 50, 35, 0.06);
+}
+
+/* Header */
+
+.assistant-header {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  color: var(--primary);
+  border-radius: 50%;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.assistant-header h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.assistant-header p {
+  margin: 4px 0 0;
+  color: #e3f0e9;
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: #ffffff;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* Emergency notice */
+
+.emergency-notice {
+  padding: 12px 20px;
+  background: #fff6e5;
+  color: #694414;
+  border-bottom: 1px solid #e8d7ba;
+  font-size: 15px;
+}
+
+.emergency-notice a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Chat messages */
+
+.messages {
+  height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scrollbar-gutter: stable;
+}
+
+.message {
+  width: fit-content;
+  max-width: 88%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: var(--bot-message);
+}
+
+.message.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.sender {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.message p {
+  margin: 0;
+  white-space: normal;
+  line-height: 1.65;
+}
+
+.message p + p {
+  margin-top: 12px;
+}
+
+.message.user p {
+  white-space: pre-wrap;
+}
+
+.loading {
+  padding: 10px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Suggested questions */
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px 20px;
+}
+
+.quick-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quick-actions button:hover:not(:disabled) {
+  background: var(--bot-message);
+  border-color: var(--primary);
+}
+
+/* Form elements */
+
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #84988a;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 58px;
+  max-height: 160px;
+}
+
+input {
+  min-height: 48px;
+}
+
+.primary-button {
+  min-height: 48px;
+  padding: 12px 20px;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.secondary-button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Chat form */
+
+.chat-form {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.chat-form textarea {
+  flex: 1;
+}
+
+/* Callback form */
+
+.callback-section {
+  padding: 20px;
+  margin: 0 20px 20px;
+  background: #f8faf8;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.callback-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.callback-section h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.callback-section form {
+  display: grid;
+  gap: 10px;
+}
+
+.callback-section label {
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.privacy-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Footer */
+
+.assistant-footer {
+  padding: 0 20px 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.assistant-footer p {
+  margin: 5px 0;
+}
+
+/* Screen-reader-only text */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0;
+  }
+
+  .assistant {
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .assistant-header {
+    padding: 18px 16px;
+  }
+
+  .assistant-header h1 {
+    font-size: 20px;
+  }
+
+  .messages {
+    height: 340px;
+    padding: 18px 14px;
+  }
+
+  .message {
+    max-width: 94%;
+    padding: 12px 14px;
+  }
+
+  .quick-actions {
+    padding: 12px 14px;
+  }
+
+  .chat-form {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .chat-form .primary-button {
+    padding-inline: 16px;
+  }
+
+  .callback-section {
+    margin: 0 14px 14px;
+    padding: 16px;
+  }
+}
 
 .assistant-header {
   display: flex;
